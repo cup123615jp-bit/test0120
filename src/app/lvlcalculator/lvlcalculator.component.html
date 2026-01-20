@@ -1,0 +1,25 @@
+<p>lvlcalculator works!</p>
+<!-- 等級:1
+升级
+攻擊力:10
+防禦力:10
+修改等級
+重置 -->
+  <div class="lvlCalculator">
+    <div class="title">練習二  等級計算器</div>
+    <div>等級:{{lvl}}</div>
+    <div>升级</div>
+    <button class="lvlUp" (click)="lvlUp();">升级</button>
+    <div>降级</div>
+    <button class="lvlUp" (click)="lvlDown();">降级</button>
+
+    <div>攻擊力:{{attack}}</div>
+    <div>防禦力:{{defence}}</div>
+
+    <div>修改等級</div>
+    <input class="input" type="number" [(ngModel)]="newlvl"
+           placeholder="請輸入想修改的等級">
+
+    <button class="changeLvl" (click)="changeLvl();">修改</button>
+    <button class="restart" (click)="restart();">重置</button>
+  </div>

@@ -1,0 +1,15 @@
+<p>weather-detail works!</p>
+<div style="text-align: center;">
+  <h2>{{ townName }}</h2>
+
+  @if (data) {
+    @for (element of data.weatherElement; track $index) {
+      <div style="margin-bottom: 10px; border-bottom: 1px solid #eee;">
+        <strong>{{ element.elementName }}</strong>:
+        {{ element.time[0].elementValue[0].value }} {{ element.time[0].elementValue[0].unit }}
+      </div>
+    }
+  } @else {
+    <p>正在努力載入資料中...</p>
+  }
+</div>

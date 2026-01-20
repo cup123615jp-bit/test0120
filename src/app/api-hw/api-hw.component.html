@@ -1,0 +1,236 @@
+<div class="main-container">
+  <div class="subtitle">
+    <p>高 雄 市 各 區 未 來 3 日 天 氣 預 報 </p>
+  </div>
+  <div class="towns-bg">
+    <p>行 政 區 清 單</p>
+<!------- 選區 ------->
+    @for (town of towns; track $index) {
+      <button class="towns"
+      [style.background-color]="selectedTown === town ? '#007bff' : '#f0f0f0'"
+      [style.color]="selectedTown === town ? 'white' : 'black'"
+      (click)="goTown(town.LocationName)">
+        {{town.LocationName}}
+      </button>
+      <!-- <button mat-stroked-button color="primary" (click)="goTown(town.LocationName)">
+      {{town.LocationName}}
+      </button> -->
+    }
+  </div>
+<!------ 選項目 ------->
+  <div class="title">
+  @if (selectedTown) {
+      <p>{{ selectedTown.LocationName }} - 請 選 擇 要 查 看 的 項 目</p>
+    @for (el of selectedTown.WeatherElement; track el.ElementName) {
+      <button class="elementNames"
+      [style.background-color]="selectedElementName === el ? 'rgb(215, 175, 42)' : '#f0f0f0'"
+      [style.color]="selectedElementName === el ? 'white' : 'black'"
+      (click)="goElementNames(el.ElementName)">
+        {{ el.ElementName }}
+      </button>
+    }
+  }
+  </div>
+ <!-------- 選時間 ------>
+  @if (selectedElementName) {
+    <div class="weather-details">
+      <p>{{ selectedElementName.ElementName }} :</p>
+
+      <!-- 無限制天數
+      <div>
+        @for (date of allDates; track date) {
+          <button class="date"
+            (click)="selectedDate = date"
+            [style.background-color]="selectedDate === date ? 'rgb(24, 197, 168)' : '#f0f0f0'"
+            [style.color]="selectedDate === date ? 'white' : 'black'">
+            {{ date }}
+          </button>
+        }
+      </div> -->
+
+ <!-- 限制3日內 -->
+       <div>
+        @for (date of allDates; track date; let i = $index) {
+         @if (i < 3) { <button class="date"
+            (click)="selectedDate = date"
+            [style.background-color]="selectedDate === date ? 'rgb(24, 197, 168)' : '#f0f0f0'"
+            [style.color]="selectedDate === date ? 'white' : 'black'">
+            {{ date }}
+          </button>
+        }}
+      </div>
+
+      <div class="horizontal-scroll">
+        @for (t of selectedElementName.Time; track t.DataTime) {
+          @if ((t.DataTime|| t.StartTime)?.includes(selectedDate)) {
+            <div [class.time-card]="selectedElementName.ElementName !== '天氣預報綜合描述'"
+                [class.description-card]="selectedElementName.ElementName === '天氣預報綜合描述'">
+              <div class="time-label">
+                @if (t.StartTime && t.EndTime) {
+                    {{ t.StartTime | date: 'HH:mm' }} - {{ t.EndTime | date: 'HH:mm' }}
+                      } @else {
+                          {{ t.DataTime | date: 'HH:mm' }}
+                }
+              </div>
+              <div class="value-label">
+                {{getValue(t.ElementValue)}}
+                {{
+                selectedElementName.ElementName.includes('溫度') ? '°C' :
+                selectedElementName.ElementName.includes('濕度') ? '%' :
+                selectedElementName.ElementName.includes('風速') ? '公尺/秒' :
+                selectedElementName.ElementName.includes('機率') ? '%' :''
+                }}
+              </div>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  } @else {
+    <p class="clickToCheck">💡 請點擊上方行政區按鈕查看天氣資訊</p>
+  }
+</div>
+
+
+<!-- ElementName":"溫度"
+ElementValue":"Temperature":"24"
+
+ElementName":"露點溫度",
+ElementValue":"DewPoint":"15"
+ElementName":"相對濕度
+RelativeHumidity":"52
+ElementName":"體感溫度"
+ApparentTemperature":"24
+
+ElementName":"舒適度指數
+ComfortIndex":"22
+ComfortIndexDescription":"舒適
+
+ElementName":"風速
+WindSpeed":"4
+BeaufortScale":"4
+
+ElementName":"風向
+WindDirection":"偏北風
+
+ElementName":"3小時降雨機率
+StartTime":"2026-01-13T12:00:00+08:00
+EndTime":"2026-01-13T15:00:00+08:00
+ProbabilityOfPrecipitation":"0
+
+ElementName":"天氣現象
+Weather":"晴
+WeatherCode":"01
+
+ElementName":"天氣預報綜合描述
+WeatherDescription":"晴。降雨機率0%。溫度攝氏24至26度。舒適。偏北風 平均風速2-3級(每秒4公尺)。相對濕度56至57%。 -->
+
+
+
+
+
+
+
+
+<!-- /* 標題樣式 */
+.title {
+  text-align: center;
+  color: #007bff;
+  font-weight: bold;
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+/* 按鈕容器：整齊排列 */
+.button-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;      /* 統一間距 */
+  padding: 10px;
+  justify-content: flex-start;
+}
+
+/* 鄉鎮按鈕 (藍色系) */
+.towns {
+  min-width: 85px;
+  height: 38px;
+  background-color: #ffffff;
+  border: 1px solid #007bff; /* 邊框變細 */
+  border-radius: 20px;
+  color: #007bff;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+
+  &:hover { background-color: #f0f7ff; }
+  &:active, &.active { /* 增加選中狀態 */
+    background-color: #007bff;
+    color: white;
+  }
+}
+
+/* 觀測項目按鈕 (橘色系) */
+.elementNames {
+  min-width: 85px;
+  height: 38px;
+  background-color: #ffffff;
+  border: 1px solid orange;
+  border-radius: 20px;
+  color: orange;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+
+  &:hover {
+    background-color: orange;
+    color: white;
+  }
+}
+
+/* 中間資訊列：模仿圖中左側有藍色條的樣式 */
+.info-panel {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px 10px;
+  padding: 15px;
+  background-color: #fff;
+  border-left: 5px solid #007bff; /* 左側藍色裝飾條 */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* 預報卡片容器 */
+.horizontal-scroll {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* 自動填滿，每格至少280px */
+  gap: 20px;
+  padding: 15px;
+}
+
+/* 預報卡片項目 */
+.time-card {
+  background-color: #ffffff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* 柔和陰影 */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.time-label {
+  font-size: 14px;
+  color: #888;
+  border-bottom: 1px solid #f5f5f5;
+  padding-bottom: 8px;
+}
+
+.value-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: #007bff;
+} -->
+

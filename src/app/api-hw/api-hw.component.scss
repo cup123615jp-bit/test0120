@@ -1,0 +1,181 @@
+.main-container {
+  max-width: 1200px;
+  min-height: 80vh;
+  margin: 100px auto;
+  padding: 40px;
+  background-color: #ffffff;
+  border-radius: 30px;  // 圓角大一點比較好看
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1); //陰影
+}
+
+
+:host {
+  background-color: #66bfe6;
+  display: block;
+  min-height: 100vh;
+  padding-bottom: 100px;
+  overflow: auto;//內容超出時，長出滾動條
+}
+
+// 標題樣式(高 雄 市 各 區 未 來 三 日 天 氣 預 報)
+.subtitle {
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+  align-items: center ;
+  margin: 20px 10px 10px;
+  color: #000000;
+}
+//行 政 區 清 單
+.towns-bg{
+  font-weight: bold;
+  font-size: 24px;
+  text-align: center;
+}
+// 按鈕容器：讓按鈕橫向排列並自動換行
+.button-container {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 10px;
+  gap: 10px; // 按鈕之間的間距
+}
+
+// 行政區 按鈕
+.towns {
+  min-width: 83px;   // 設定最小寬度
+  height: 40px;
+  background-color: #ffffff;
+  border: 2px solid #007bff;
+  border-radius: 17px; // 圓角按鈕
+  margin: 10px;
+  color: #007bff;
+  cursor: pointer;
+  font-weight: 30px;
+  font-size: 16px;
+  transition: all 0.2s;//可調速度
+
+  &:hover {
+    background-color:#99f3f2 !important;//優先執行
+  }
+}
+.towns.active {
+  background-color: #007bff !important;
+  color: white;
+}
+
+//項目  按鈕
+.elementNames{
+  min-width: 90px;   // 設定最小寬度
+  height: 40px;
+  background-color: #ffffff;
+  border: 2px solid rgb(215, 175, 42);
+  border-radius: 17px; // 圓角按鈕
+  margin: 10px;
+  color: orange;
+  cursor: pointer;
+  font-weight: 30px;
+  font-size: 16px;
+  transition: all 0.2s;
+
+  &:hover {
+    background-color: rgb(240, 240, 103)!important;
+  }
+}
+
+.elementNames.active {
+  background-color: orange ;
+  color: white ;
+}
+
+//請選擇要查看的項目
+.title{
+  text-align: center;
+  font-weight: bold;
+  font-size: 24px;
+}
+
+.weather-details{
+  text-align: center;
+  font-weight: bold;
+  font-size: 26px;
+}
+
+//日期 按鈕
+.date{
+  min-width: 80px;   // 設定最小寬度
+  height: 40px;
+  background-color: #ffffff;
+  border: 2px solid rgb(24, 197, 168);
+  border-radius: 17px; // 圓角按鈕
+  margin: 10px;
+  color: green;
+  cursor: pointer;//浮標時轉為指向
+  font-weight: 30px;
+  transition: all 0.2s;
+
+  &:hover {
+    background-color: rgb(162, 233, 230)!important;
+    color: white;
+  }
+}
+.date.active {
+  background-color: #007bff !important;
+  color: white !important;
+}
+
+//容器：讓裡面的卡片可以橫向排列或自動換行/
+.horizontal-scroll {
+  display: flex;          //Flex 橫向排列
+  flex-wrap: wrap;        //空間不夠時自動換行
+  gap: 16px;              //格子間距
+  padding: 10px;
+  justify-content: center;
+  width: 100%;
+}
+
+//每一格卡片 (程式碼中的 t)
+.time-card {
+  background-color: #ffffff;
+  border-radius: 8px;     //圓角
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); //陰影
+  padding: 30px;
+  width: 200px;           //固定寬度
+  display: flex;
+  flex-direction: column; //讓時間與數值上下排列
+  align-items: center;    //內容置中
+}
+
+.time-label {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.description-card{
+  background-color: #ffffff;
+  border-radius: 10px;     //圓角
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); //陰影，讓它看起來有一格的感覺
+  padding: 40px;
+  width: 500px;           //設定固定寬度
+  display: flex;
+  flex-direction: column; //讓時間與數值上下排列
+  text-align: left;
+  text-align: justify;
+}
+
+
+
+
+
+.value-label {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1a73e8;         //加上醒目的顏色
+}
+
+.info-panel{
+  margin-top: 20px; padding: 20px;
+  border: 2px solid #007bff;
+  border-radius: 10px;
+}
+

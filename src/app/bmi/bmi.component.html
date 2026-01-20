@@ -1,0 +1,20 @@
+<p>bmi works!</p>
+<div class="bmi">
+  <div class="title">練習一 BMI計算器</div>
+  <div class="height">
+    <label for="height">身高:</label>
+    <input type="number" id="heightInput" [(ngModel)]="height" placeholder="公分">
+  </div>
+  <div class="weight">
+    <label for="weight">體重:</label>
+    <input type="number" id="weightInput"[(ngModel)]="weight" placeholder="公斤">
+  </div>
+  <div class="input">
+    <button class="button" (click)="calculate()">計算 BMI</button></div>
+  <div class="result">
+    @if (bmi > 0) {
+    <p>BMI: {{ bmi.toFixed(2) }}</p>
+    <p>狀態: {{ bmiStatus }}</p>
+  }
+  </div>
+</div>

@@ -1,0 +1,104 @@
+<!-- <a routerLink="/first" routerLinkActive="activeCss">First</a> -->
+<!--
+<br>
+  <button routerLink="/first">First</button> -->
+<!-- <h1>Angular Router</h1>
+<nav>
+<ul>
+<li><a routerLink="/first" routerLinkActive="active">First Component</a></li>
+<li><a routerLink="/second" routerLinkActive="active">Second Component</a></li>
+</ul>
+</nav>
+<button routerLink="/first" routerLinkActive="active">First Component</button>
+<h3 routerLink="/first" routerLinkActive="active">First Component</h3>
+導航頁面的內容會放在這裡  -->
+
+
+<!-- <button (click)="changePage">First</button>
+<router-outlet></router-outletx -->
+
+<!-- 路由練習
+使用HTML routerLink做觸發換頁
+First Component
+Second Component
+
+按鈕需使用TS做觸發換頁
+返回起始頁
+First Component
+Second Component -->
+<mat-toolbar>
+  <button mat-icon-button class="example-icon" aria-label="Example icon-button with menu icon">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span>My App</span>
+  <span class="example-spacer"></span>
+  <button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon">
+    <mat-icon>favorite</mat-icon>
+  </button>
+  <button mat-icon-button class="example-icon" aria-label="Example icon-button with share icon">
+    <mat-icon>share</mat-icon>
+  </button>
+</mat-toolbar>
+
+<h1>路由練習</h1>
+<mat-drawer-container class="example-container" autosize>
+  <!-- mat-drawer用來放側邊導航欄內的畫面 -->
+  <mat-drawer #drawer class="example-sidenav" mode="side">
+    <p>自動調整大小側邊欄</p>
+    @if (showFiller) {
+      <div class="button">
+        <button (click)="changePage('/')">返回起始頁</button>
+        <button (click)="changePage('/first')">First</button>
+        <button (click)="changePage('/second')">Second</button>
+        <button (click)="changePage('/first/child-a')">Child-a</button>
+        <button (click)="changePage('/bmi')">bmi</button>
+        <button (click)="changePage('/lvlcalculator')">lvlcalculator</button>
+        <button (click)="changePage('/resume')">resume</button>
+
+        <button (click)="changePage('/to-do-list')">to-do-list</button>
+        <button (click)="changePage('/to-do-list-add')">to-do-list-add</button>
+        <button (click)="changePage('/to-do-list-detail')">to-do-list-detail</button>
+
+        <button (click)="changePage('/api-hw')">weather</button>
+        <button (click)="changePage('/weather-detail')">weather-detail</button>
+        <button (click)="changePage('/survey')">survey</button>
+
+
+        <button (click)="showDialog()">dialog</button>
+        <button (click)="showLoading()">showLoading</button>
+
+        <button (click)="subscribe()">subscribe</button>
+
+        <!-- 連結 -->
+        <a routerLink="/first">First</a>
+        <br>
+        <a routerLink="/second" routerLinkActive="active">Second</a>
+        </div>
+    }
+    <button (click)="showFiller = !showFiller" matButton="elevated">
+      縮放
+    </button>
+  </mat-drawer>
+
+  <div class="example-sidenav-content">
+    <button type="button" matButton (click)="drawer.toggle()">
+      打開側邊欄
+    </button>
+  </div>
+
+</mat-drawer-container>
+
+
+
+
+<!-- <mat-icon aria-hidden="false" aria-label="Example home icon"
+ fontIcon="home"></mat-icon> -->
+<!-- <div class="overlay"></div>
+<mat-spinner class="mat-spinner"></mat-spinner> -->
+
+
+<router-outlet></router-outlet>
+
+
+
+

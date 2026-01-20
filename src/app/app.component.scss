@@ -1,0 +1,48 @@
+// .mat-spinner{
+//   position: fixed;
+//   top:50%;
+//   left: 50%;
+//   color: aquamarine;
+//   transition: translate(-50%,-50%);
+//   z-index: 5;
+// }
+// .overlay{
+//   position: fixed;
+//   top:0;
+//   left: 0;
+//   bottom: 0;
+//   right: 0;
+//   color: aquamarine;
+//   transition: translate(-50%,-50%);
+//   z-index: 2;
+//   backdrop-filter: blur(2px);
+// }
+
+//側邊欄
+.example-container {
+  width: 96vw;
+  height: 100vh;
+  border: 2px solid rgba(0, 0, 0, 0.5);
+}
+
+.example-sidenav-content {
+  display: flex;
+  flex-wrap: wrap;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.example-sidenav {
+  padding: 20px;
+}
+.button{
+  width: 80px;
+  height: 50px;
+  gap:10px;
+  margin-bottom: 20px;
+}
+//tool bar
+.example-spacer {
+  flex: 1 1 auto;
+}

@@ -1,0 +1,91 @@
+.resume-page {
+  position: relative;
+  display: flex;       // 關鍵：讓藍色和灰色左右並列
+  width: 800px;
+  margin: 50px auto;
+  background-color: white;
+  min-height: 850px;
+}
+
+.side-blue {
+  width: 250px;
+  background-color: #a1d9ed;
+  // 320px 的上內距：把文字推到大頭貼圓圈下面
+  padding: 320px 20px 50px 30px;
+  box-sizing: border-box;
+
+  .brown-text { color: #ad753a; font-weight: bold; margin-bottom: 5px; }
+  .purple-tag { color: #7250d8; font-weight: bold; margin: 30px 0; }
+  h3 { font-size: 22px;font-weight: bold; }
+  ol { line-height: 2; font-size: 18px; }
+}
+
+.main-grey {
+  flex: 1;             // 剩下的右邊空間都給灰色
+  background-color: #eef3f5;
+  padding: 50px;
+
+  .top-name {
+    font-size: 50px; width: 100%;font-weight: bold;
+    text-align: center; letter-spacing: 15px; margin-right: 50px; }
+  .pink-divider {
+    height: 5px; background-color: #f8bbd0;
+    margin: 40px 0 40px; position: relative; }
+  .font-style {
+    letter-spacing: 5px;font-size: 20px;color: #a06a1e;
+    position: absolute;right: 0;bottom: 10px;font-weight: bold;
+    white-space: nowrap;}/* 確保字不會因為空間不夠而換行 */
+  h3 { font-size: 24px; margin-top: 25px; font-weight: bold;}
+  p, li { font-size: 18px; }
+
+  .hobby-row img {
+    width: 110px;
+    height: 110px;
+    margin-right: 40px;
+    border-radius: 10%;
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    &:hover{
+      transform: scale(1.3);
+      box-shadow: 0 15px 35px rgba(0,0, 0, 0.2);
+    }
+  }
+}
+
+.head-shot {
+  position: absolute;  // 讓圓圈「浮」在左上角
+  top: 50px;
+  left: 25px;
+  width: 250px;
+  height: 250px;
+  background-color: white;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  cursor: pointer;//游標會從原本的「箭頭」變成「小手」
+  z-index: 1;
+
+
+  img {
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    margin: 10px 10px 10px 10px;
+    box-shadow: 0 15px 35px rgba(0,0, 0, 0.2);
+    border-radius: 50%;z-index: 2;
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .img-action {
+  opacity: 0;
+  }
+
+  &:active{
+    img-base{
+      opacity: 0;
+    }
+    .img-action{
+      opacity: 1;
+      transform: scale(1.2);
+    }
+
+  }
+}
